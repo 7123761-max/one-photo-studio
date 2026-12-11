@@ -35,6 +35,15 @@
   />
   <meta name="twitter:image" content="https://7123761-max.github.io/one-photo-studio/hero.webp" />
 
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-68WZD00TLV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-68WZD00TLV", { send_page_view: false });
+  </script>
+
   <style>
     :root {
       --bg: #0B0B10;
@@ -1022,6 +1031,7 @@
         <div class="hero-cta-group">
           <a
             class="cta-primary cta-btn"
+            data-cta-slot="hero_cta"
             href="https://easyoff.ai/?source=GSDTWW03bm&amp;sub=direct"
             rel="noopener noreferrer"
           >
@@ -1045,6 +1055,7 @@
       <div class="template-grid">
         <a
           class="template-card template-card--midnight cta-btn"
+          data-cta-slot="card_midnight"
           href="https://easyoff.ai/?source=GSDTWW03bm&amp;sub=direct"
           rel="noopener noreferrer"
         >
@@ -1074,6 +1085,7 @@
 
         <a
           class="template-card template-card--boudoir cta-btn"
+          data-cta-slot="card_boudoir"
           href="https://easyoff.ai/?source=GSDTWW03bm&amp;sub=direct"
           rel="noopener noreferrer"
         >
@@ -1109,6 +1121,7 @@
 
         <a
           class="template-card template-card--resort cta-btn"
+          data-cta-slot="card_resort"
           href="https://easyoff.ai/?source=GSDTWW03bm&amp;sub=direct"
           rel="noopener noreferrer"
         >
@@ -1139,6 +1152,7 @@
 
         <a
           class="template-card template-card--motion cta-btn"
+          data-cta-slot="card_motion"
           href="https://easyoff.ai/?source=GSDTWW03bm&amp;sub=direct"
           rel="noopener noreferrer"
         >
@@ -1206,6 +1220,7 @@
         <p>Launch One Photo Studio right in your browser and unlock your complimentary starter credits.</p>
         <a
           class="cta-primary cta-btn"
+          data-cta-slot="bottom_cta"
           href="https://easyoff.ai/?source=GSDTWW03bm&amp;sub=direct"
           rel="noopener noreferrer"
         >
@@ -1265,7 +1280,7 @@
 
         <h4>4. Cookies &amp; Analytics</h4>
         <p>
-          This page operates without invasive cross-site tracking scripts. Standard server access logs or browser referral parameters may be used strictly to maintain service reliability and measure aggregate campaign attribution.
+          We use Google Analytics 4 to measure aggregate page visits, referral channel tags, and outbound button clicks so we can understand landing page performance. These analytics do not collect your uploaded photos, name, or payment details, and you can manage or block analytics cookies anytime in your browser settings.
         </p>
 
         <h4>5. Your Choices &amp; Data Rights</h4>
@@ -1335,6 +1350,29 @@
       var ctaLinks = document.querySelectorAll("a.cta-btn");
       for (var i = 0; i < ctaLinks.length; i++) {
         ctaLinks[i].setAttribute("href", targetHref);
+        ctaLinks[i].addEventListener("click", function () {
+          if (typeof window.gtag === "function") {
+            var slot = this.getAttribute("data-cta-slot") || "unknown_cta";
+            window.gtag("event", "cta_click", {
+              cta_slot: slot,
+              channel: channel,
+              link_url: targetHref,
+              transport_type: "beacon"
+            });
+          }
+        });
+      }
+
+      // Send channel-attributed page_view to GA4
+      if (typeof window.gtag === "function") {
+        window.gtag("set", "user_properties", {
+          acquisition_channel: channel
+        });
+        window.gtag("event", "page_view", {
+          channel: channel,
+          page_location: window.location.href,
+          page_title: document.title
+        });
       }
 
       // 2. Accessible Privacy Policy & Terms of Service Modals
