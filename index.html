@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B10" />
+  <title>One Photo Studio — AI Portrait &amp; Video Generator</title>
+  <meta
+    name="description"
+    content="Turn a single photo into studio-lit portraits, custom outfits, and smooth AI motion clips in seconds. Private, browser-based AI visual studio with starter credits."
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://7123761-max.github.io/one-photo-studio/" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="One Photo Studio" />
+  <meta property="og:url" content="https://7123761-max.github.io/one-photo-studio/" />
+  <meta property="og:title" content="One Photo Studio — AI Portrait &amp; Video Generator" />
+  <meta
+    property="og:description"
+    content="Custom outfits, midnight studio lighting &amp; smooth AI motion — generated privately in seconds right from your browser."
+  />
+  <meta property="og:image" content="https://7123761-max.github.io/one-photo-studio/hero.webp" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="768" />
+  <meta property="og:image:alt" content="One Photo Studio AI portrait and motion preview" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="One Photo Studio — AI Portrait &amp; Video Generator" />
+  <meta
+    name="twitter:description"
+    content="Turn one photo into any scene you imagine. Custom outfits, studio lighting, and smooth AI motion in seconds."
+  />
+  <meta name="twitter:image" content="https://7123761-max.github.io/one-photo-studio/hero.webp" />
+
+  <style>
+    :root {
+      --bg: #0B0B10;
+      --bg-elevated: #12121B;
+      --bg-card: rgba(20, 20, 30, 0.78);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #E11D48;
+      --accent-hover: #F43F5E;
+      --accent-glow: rgba(225, 29, 72, 0.48);
+      --secondary: #7C3AED;
+      --secondary-glow: rgba(124, 58, 237, 0.32);
+      --text-primary: #FFFFFF;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --green: #22C55E;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-pill: 9999px;
+      --max-w: 480px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Inter, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(62% 38% at 50% -4%, rgba(124, 58, 237, 0.24), transparent 72%),
+        radial-gradient(50% 34% at 88% 18%, rgba(225, 29, 72, 0.16), transparent 70%),
+        radial-gradient(55% 40% at 10% 62%, rgba(124, 58, 237, 0.11), transparent 74%);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 18px;
+      position: relative;
+    }
+
+    /* ========================================
+       ABOVE THE FOLD (Mobile-First 390x844 Fit)
+       ======================================== */
+    .above-fold {
+      display: flex;
+      flex-direction: column;
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: 18px;
+    }
+
+    /* Minimal Top Bar */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent), var(--secondary));
+      box-shadow: 0 0 16px rgba(225, 29, 72, 0.45);
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #E5E7EB;
+      white-space: nowrap;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--green);
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+    }
+
+    .live-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background-color: rgba(34, 197, 94, 0.45);
+      animation: pulse-ring 1.9s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(0.55);
+        opacity: 0.9;
+      }
+      70% {
+        transform: scale(1.75);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.75);
+        opacity: 0;
+      }
+    }
+
+    /* Hero Main Block */
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 12px 0 4px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      max-width: 356px;
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 7.2vw, 34px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(13.5px, 3.6vw, 15px);
+      line-height: 1.46;
+      color: var(--text-secondary);
+      font-weight: 400;
+      text-wrap: balance;
+    }
+
+    /* Hero Visual Card */
+    .hero-visual-wrap {
+      width: 100%;
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 1px;
+      background: linear-gradient(
+        135deg,
+        rgba(225, 29, 72, 0.55) 0%,
+        rgba(255, 255, 255, 0.14) 48%,
+        rgba(124, 58, 237, 0.58) 100%
+      );
+      box-shadow:
+        0 18px 44px -16px rgba(0, 0, 0, 0.85),
+        0 0 38px -12px rgba(124, 58, 237, 0.35),
+        0 0 28px -12px rgba(225, 29, 72, 0.25);
+    }
+
+    .hero-visual-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 39svh;
+      border-radius: calc(var(--radius-lg) - 1px);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 22% 20%, rgba(124, 58, 237, 0.38), transparent 55%),
+        radial-gradient(circle at 80% 78%, rgba(225, 29, 72, 0.34), transparent 56%),
+        linear-gradient(155deg, #161425 0%, #0E0E17 55%, #1A1020 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-visual-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Subtle dark luxury sheen overlay on image */
+    .hero-visual-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        rgba(11, 11, 16, 0.55) 0%,
+        rgba(11, 11, 16, 0.08) 38%,
+        rgba(11, 11, 16, 0.0) 70%
+      );
+    }
+
+    .hero-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .hero-fallback-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 11, 16, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      font-weight: 600;
+      color: #F3F4F6;
+    }
+
+    .hero-fallback-caption {
+      font-size: 12px;
+      color: var(--text-secondary);
+      max-width: 240px;
+    }
+
+    .hero-overlay-tag {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 11, 16, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 11px;
+      font-weight: 600;
+      color: #F9FAFB;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-overlay-tag svg {
+      color: #F43F5E;
+    }
+
+    /* Primary CTA Block */
+    .hero-cta-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .cta-primary {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 22px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
+      color: var(--text-primary);
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 12px 30px -6px var(--accent-glow),
+        0 0 24px -4px rgba(225, 29, 72, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .cta-primary::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.22) 50%,
+        transparent 100%
+      );
+      animation: cta-shimmer 4.2s ease-in-out infinite;
+    }
+
+    @keyframes cta-shimmer {
+      0%, 62% {
+        left: -120%;
+      }
+      100% {
+        left: 145%;
+      }
+    }
+
+    .cta-primary:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow:
+        0 16px 34px -6px rgba(225, 29, 72, 0.62),
+        0 0 32px -4px rgba(225, 29, 72, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .cta-primary:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .trust-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* ========================================
+       BELOW THE FOLD SECTIONS
+       ======================================== */
+    .section {
+      padding: 36px 0 8px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #C4B5FD;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* 2x2 Style Template Grid */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .template-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 158px;
+      padding: 15px 14px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      isolation: isolate;
+    }
+
+    .template-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.96;
+    }
+
+    .template-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.12), transparent 55%);
+      pointer-events: none;
+    }
+
+    .template-card--midnight::before {
+      background:
+        radial-gradient(circle at 18% 18%, rgba(124, 58, 237, 0.45), transparent 62%),
+        radial-gradient(circle at 88% 90%, rgba(225, 29, 72, 0.32), transparent 58%),
+        linear-gradient(155deg, #17132B 0%, #0E0E18 100%);
+    }
+
+    .template-card--boudoir::before {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(225, 29, 72, 0.42), transparent 60%),
+        radial-gradient(circle at 14% 88%, rgba(217, 119, 6, 0.22), transparent 58%),
+        linear-gradient(155deg, #21121D 0%, #100E17 100%);
+    }
+
+    .template-card--resort::before {
+      background:
+        radial-gradient(circle at 20% 22%, rgba(14, 165, 233, 0.30), transparent 60%),
+        radial-gradient(circle at 86% 84%, rgba(244, 63, 94, 0.26), transparent 60%),
+        linear-gradient(155deg, #101A28 0%, #0E0E17 100%);
+    }
+
+    .template-card--motion::before {
+      background:
+        radial-gradient(circle at 78% 18%, rgba(124, 58, 237, 0.48), transparent 58%),
+        radial-gradient(circle at 18% 82%, rgba(225, 29, 72, 0.38), transparent 58%),
+        linear-gradient(155deg, #1B122B 0%, #0F0D18 100%);
+    }
+
+    .template-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(225, 29, 72, 0.55);
+      box-shadow: 0 14px 30px -14px rgba(225, 29, 72, 0.42);
+    }
+
+    .template-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .template-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(11, 11, 16, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .template-arrow {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 13px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .template-card:hover .template-arrow {
+      background: var(--accent);
+      color: #FFFFFF;
+      transform: translate(1px, -1px);
+    }
+
+    .template-body {
+      margin-top: 22px;
+    }
+
+    .template-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .template-name {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .template-sub {
+      margin-top: 4px;
+      font-size: 11.5px;
+      line-height: 1.38;
+      color: #CBD5E1;
+      opacity: 0.82;
+    }
+
+    /* 3-Step Minimal How It Works */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 14px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.9), rgba(124, 58, 237, 0.9));
+      box-shadow: 0 6px 16px -6px rgba(225, 29, 72, 0.55);
+    }
+
+    .step-text h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .step-text p {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Secondary CTA Panel */
+    .bottom-cta-card {
+      margin-top: 30px;
+      padding: 24px 18px 20px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.24), transparent 62%),
+        radial-gradient(circle at 85% 100%, rgba(124, 58, 237, 0.24), transparent 60%),
+        rgba(18, 18, 27, 0.9);
+    }
+
+    .bottom-cta-card h2 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .bottom-cta-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      max-width: 330px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Compliance Footer */
+    .site-footer {
+      margin-top: 32px;
+      padding: 22px 0 calc(28px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link-btn {
+      background: none;
+      border: none;
+      color: #D1D5DB;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 2px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(255, 255, 255, 0.28);
+      transition: color 0.15s ease;
+    }
+
+    .footer-link-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .footer-disclaimer {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      max-width: 360px;
+    }
+
+    /* ========================================
+       COMPLIANCE MODAL
+       ======================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 5, 10, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 540px;
+      max-height: 82svh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
+      background: #13131E;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #E5E7EB;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #D1D5DB;
+    }
+
+    .modal-body h4 {
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 14px 0 5px;
+    }
+
+    .modal-body h4:first-child {
+      margin-top: 0;
+    }
+
+    .modal-body p {
+      margin-bottom: 8px;
+      color: #9CA3AF;
+    }
+
+    .modal-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    /* Compact mobile heights (e.g. mobile browsers with tall chrome) */
+    @media (max-height: 740px) {
+      .above-fold {
+        padding-bottom: 12px;
+      }
+      .top-nav {
+        padding: 2px 0 6px;
+      }
+      .hero-main {
+        gap: 11px;
+      }
+      .hero-visual-card {
+        max-height: 34svh;
+      }
+      .cta-primary {
+        min-height: 50px;
+      }
+    }
+
+    /* Desktop enhancements while preserving focused conversion flow */
+    @media (min-width: 768px) {
+      :root {
+        --max-w: 560px;
+      }
+      .above-fold {
+        padding-top: 20px;
+        padding-bottom: 24px;
+      }
+      .hero-copy {
+        max-width: 480px;
+      }
+      .hero-visual-card {
+        max-height: 390px;
+      }
+      .template-card {
+        min-height: 172px;
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- =====================================
+         FIRST SCREEN (ABOVE THE FOLD)
+         ===================================== -->
+    <section class="above-fold" aria-label="One Photo Studio introduction">
+      <header class="top-nav">
+        <a href="#top" class="brand" id="top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+            </svg>
+          </span>
+          <span>One Photo Studio</span>
+        </a>
+
+        <div class="status-pill" role="status">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Free Credits Active</span>
+        </div>
+      </header>
+
+      <main class="hero-main">
+        <div class="hero-copy">
+          <h1 class="hero-title">Turn One Photo Into Any Scene You Imagine</h1>
+          <p class="hero-subtitle">
+            Custom outfits, midnight studio lighting &amp; smooth AI motion — generated privately in seconds.
+          </p>
+        </div>
+
+        <div class="hero-visual-wrap">
+          <div class="hero-visual-card">
+            <div class="hero-fallback" aria-hidden="true">
+              <span class="hero-fallback-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="4" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="M21 15l-5-5L5 21" />
+                </svg>
+                Studio Lighting &amp; AI Motion Preview
+              </span>
+              <span class="hero-fallback-caption">Place your portrait visual at ./hero.webp to display it here.</span>
+            </div>
+
+            <img
+              src="./hero.webp"
+              alt="One Photo Studio AI portrait lighting and smooth motion preview"
+              fetchpriority="high"
+              decoding="async"
+              onerror="this.style.display='none'"
+            />
+          </div>
+        </div>
+
+        <div class="hero-cta-group">
+          <a
+            class="cta-primary cta-btn"
+            href="https://easyoff.ai/?source=GSDTWW03bm&amp;sub=direct"
+            rel="noopener noreferrer"
+          >
+            <span>Try Free — Claim Starter Credits →</span>
+          </a>
+          <p class="trust-note">Works in browser • No app download • Private &amp; instant</p>
+        </div>
+      </main>
+    </section>
+
+    <!-- =====================================
+         2x2 STYLE TEMPLATE GRID
+         ===================================== -->
+    <section class="section" aria-labelledby="styles-heading">
+      <div class="section-header">
+        <span class="section-eyebrow">Signature Presets</span>
+        <h2 class="section-title" id="styles-heading">Pick a Look. Keep Your Identity.</h2>
+        <p class="section-desc">Tap any visual preset to launch with your starter credits.</p>
+      </div>
+
+      <div class="template-grid">
+        <a
+          class="template-card template-card--midnight cta-btn"
+          href="https://easyoff.ai/?source=GSDTWW03bm&amp;sub=direct"
+          rel="noopener noreferrer"
+        >
+          <div class="template-top">
+            <span class="template-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                <path d="M19 3v4" />
+                <path d="M21 5h-4" />
+              </svg>
+            </span>
+            <span class="template-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="template-body">
+            <span class="template-tag">Editorial Glow</span>
+            <h3 class="template-name">Midnight Glamour</h3>
+            <p class="template-sub">Velvet shadows, sleek evening outfits &amp; cinematic flash.</p>
+          </div>
+        </a>
+
+        <a
+          class="template-card template-card--boudoir cta-btn"
+          href="https://easyoff.ai/?source=GSDTWW03bm&amp;sub=direct"
+          rel="noopener noreferrer"
+        >
+          <div class="template-top">
+            <span class="template-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+            </span>
+            <span class="template-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="template-body">
+            <span class="template-tag">Soft Studio</span>
+            <h3 class="template-name">Private Boudoir Light</h3>
+            <p class="template-sub">Warm candle-lit contours, silk textures &amp; shallow depth.</p>
+          </div>
+        </a>
+
+        <a
+          class="template-card template-card--resort cta-btn"
+          href="https://easyoff.ai/?source=GSDTWW03bm&amp;sub=direct"
+          rel="noopener noreferrer"
+        >
+          <div class="template-top">
+            <span class="template-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0" />
+                <path d="M2 21c2-2 4-2 6 0s4 2 6 0 4-2 6 0" />
+                <path d="M12 3v5" />
+                <path d="M7 8a5 5 0 0 1 10 0" />
+              </svg>
+            </span>
+            <span class="template-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="template-body">
+            <span class="template-tag">Golden Hour</span>
+            <h3 class="template-name">Beach &amp; Resort</h3>
+            <p class="template-sub">Sunlit coastal light, vacation styling &amp; crisp skin tones.</p>
+          </div>
+        </a>
+
+        <a
+          class="template-card template-card--motion cta-btn"
+          href="https://easyoff.ai/?source=GSDTWW03bm&amp;sub=direct"
+          rel="noopener noreferrer"
+        >
+          <div class="template-top">
+            <span class="template-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="3" />
+                <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span class="template-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="template-body">
+            <span class="template-tag">AI Cinema</span>
+            <h3 class="template-name">Photo-to-Motion Video</h3>
+            <p class="template-sub">Fluid camera movement and lifelike expression from one frame.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- =====================================
+         3-STEP MINIMAL GUIDE
+         ===================================== -->
+    <section class="section" aria-labelledby="steps-heading">
+      <div class="section-header">
+        <span class="section-eyebrow">How It Works</span>
+        <h2 class="section-title" id="steps-heading">Studio Results in 3 Fast Steps</h2>
+      </div>
+
+      <ol class="steps-list">
+        <li class="step-item">
+          <span class="step-num" aria-hidden="true">01</span>
+          <div class="step-text">
+            <h3>Upload Any Portrait</h3>
+            <p>Start with one clear photo from your camera roll — no studio gear or prompts needed.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num" aria-hidden="true">02</span>
+          <div class="step-text">
+            <h3>Pick Your Vibe or Motion</h3>
+            <p>Choose custom outfits, moody lighting presets, or smooth photo-to-video motion.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num" aria-hidden="true">03</span>
+          <div class="step-text">
+            <h3>Generate Privately</h3>
+            <p>Render high-definition scenes in seconds inside your private browser workspace.</p>
+          </div>
+        </li>
+      </ol>
+
+      <!-- Secondary CTA -->
+      <div class="bottom-cta-card">
+        <h2>Ready to Create Your First Scene?</h2>
+        <p>Launch One Photo Studio right in your browser and unlock your complimentary starter credits.</p>
+        <a
+          class="cta-primary cta-btn"
+          href="https://easyoff.ai/?source=GSDTWW03bm&amp;sub=direct"
+          rel="noopener noreferrer"
+        >
+          <span>Try Free — Claim Starter Credits →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =====================================
+         COMPLIANCE FOOTER
+         ===================================== -->
+    <footer class="site-footer">
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-modal-open="privacy">Privacy Policy</button>
+        <button type="button" class="footer-link-btn" data-modal-open="terms">Terms of Service</button>
+      </div>
+      <p class="footer-copy">© 2026 One Photo Studio. All rights reserved.</p>
+      <p class="footer-disclaimer">
+        18+ only. Provided for personal creative &amp; entertainment use. Please ensure you have rights and consent for any photo you upload.
+      </p>
+    </footer>
+  </div>
+
+  <!-- =====================================
+       PRIVACY POLICY MODAL
+       ===================================== -->
+  <div
+    class="modal-backdrop"
+    id="modal-privacy"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-privacy-title"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-privacy-title">Privacy Policy</h3>
+        <button type="button" class="modal-close" data-modal-close aria-label="Close Privacy Policy">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-meta">Effective Date: January 1, 2026 • One Photo Studio</p>
+
+        <h4>1. Overview</h4>
+        <p>
+          One Photo Studio is a product showcase and promotional landing page introducing browser-based AI portrait and motion generation tools. We respect visitor privacy and minimize data collection across this site.
+        </p>
+
+        <h4>2. Information We Process</h4>
+        <p>
+          This static page does not require registration, collect payment details, or store uploaded photographs directly on this domain. Basic referral parameters (such as the URL channel tag) are processed locally in your browser to route you to the connected web application.
+        </p>
+
+        <h4>3. Third-Party Destination Services</h4>
+        <p>
+          When you select a call-to-action button, you are directed to the partner web application that provides the AI generation engine. Any account creation, image processing, credit allocation, or file handling performed on the destination platform is governed by that platform's own Privacy Policy and security practices.
+        </p>
+
+        <h4>4. Cookies &amp; Analytics</h4>
+        <p>
+          This page operates without invasive cross-site tracking scripts. Standard server access logs or browser referral parameters may be used strictly to maintain service reliability and measure aggregate campaign attribution.
+        </p>
+
+        <h4>5. Your Choices &amp; Data Rights</h4>
+        <p>
+          You may browse this page without submitting personal information and may clear browser storage or cookies at any time through your browser settings. For privacy inquiries regarding this landing page, please contact the site administrator via the destination platform support portal.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================
+       TERMS OF SERVICE MODAL
+       ===================================== -->
+  <div
+    class="modal-backdrop"
+    id="modal-terms"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-terms-title"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-terms-title">Terms of Service</h3>
+        <button type="button" class="modal-close" data-modal-close aria-label="Close Terms of Service">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-meta">Effective Date: January 1, 2026 • One Photo Studio</p>
+
+        <h4>1. Acceptance of Terms</h4>
+        <p>
+          By accessing One Photo Studio, you agree to these Terms of Service and confirm that you meet the minimum legal age requirement in your jurisdiction to use digital AI creative tools.
+        </p>
+
+        <h4>2. Permitted Creative &amp; Entertainment Use</h4>
+        <p>
+          The featured AI portrait and photo-to-motion tools are intended for lawful creative styling, artistic exploration, and personal entertainment. You agree to upload only images that you own or have clear permission to use, and never to generate unlawful, deceptive, harassing, or infringing media.
+        </p>
+
+        <h4>3. Starter Credits &amp; Availability</h4>
+        <p>
+          Promotional starter credits, preset styles, and generation speeds are subject to availability and the active plan terms of the destination web application. Output quality depends on source photo clarity and lighting.
+        </p>
+
+        <h4>4. Intellectual Property</h4>
+        <p>
+          All page design elements, copy, and branding displayed on this site remain the property of One Photo Studio or its licensors. Users remain solely responsible for how they export, share, or publish AI-generated outputs.
+        </p>
+
+        <h4>5. Disclaimer &amp; Limitation of Liability</h4>
+        <p>
+          This website is provided on an "as is" and "as available" basis without warranties of any kind. To the fullest extent permitted by law, One Photo Studio is not liable for indirect, incidental, or consequential damages arising from your use of this page or linked third-party services.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Multi-channel attribution pass-through (?ch=..., defaults to "direct")
+      var params = new URLSearchParams(window.location.search);
+      var rawChannel = (params.get("ch") || "").trim();
+      var channel = rawChannel ? rawChannel : "direct";
+      var targetHref =
+        "https://easyoff.ai/?source=GSDTWW03bm&sub=" + encodeURIComponent(channel);
+
+      var ctaLinks = document.querySelectorAll("a.cta-btn");
+      for (var i = 0; i < ctaLinks.length; i++) {
+        ctaLinks[i].setAttribute("href", targetHref);
+      }
+
+      // 2. Accessible Privacy Policy & Terms of Service Modals
+      var activeModal = null;
+      var lastTrigger = null;
+
+      function openModal(name, triggerEl) {
+        var modal = document.getElementById("modal-" + name);
+        if (!modal) return;
+        lastTrigger = triggerEl || null;
+        activeModal = modal;
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        var closeBtn = modal.querySelector("[data-modal-close]");
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeModal() {
+        if (!activeModal) return;
+        activeModal.classList.remove("is-open");
+        activeModal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+        activeModal = null;
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+          lastTrigger.focus();
+        }
+      }
+
+      var openButtons = document.querySelectorAll("[data-modal-open]");
+      for (var j = 0; j < openButtons.length; j++) {
+        openButtons[j].addEventListener("click", function (e) {
+          openModal(this.getAttribute("data-modal-open"), e.currentTarget);
+        });
+      }
+
+      var closeButtons = document.querySelectorAll("[data-modal-close]");
+      for (var k = 0; k < closeButtons.length; k++) {
+        closeButtons[k].addEventListener("click", closeModal);
+      }
+
+      var backdrops = document.querySelectorAll(".modal-backdrop");
+      for (var m = 0; m < backdrops.length; m++) {
+        backdrops[m].addEventListener("click", function (e) {
+          if (e.target === this) {
+            closeModal();
+          }
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && activeModal) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
