@@ -476,30 +476,58 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 158px;
-      padding: 15px 14px 14px;
+      min-height: 224px;
+      padding: 13px 13px 14px;
       border-radius: var(--radius-md);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       overflow: hidden;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
       isolation: isolate;
+      background-color: #11101A;
     }
 
     .template-card::before {
       content: "";
       position: absolute;
       inset: 0;
-      z-index: -1;
+      z-index: 0;
       opacity: 0.96;
+    }
+
+    .template-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      z-index: 1;
+      filter: blur(4.2px) brightness(0.84) contrast(1.06) saturate(1.15);
+      transform: scale(1.09);
+      transition: filter 0.35s ease, transform 0.4s ease;
+      pointer-events: none;
+    }
+
+    .template-card:hover .template-bg,
+    .template-card:active .template-bg {
+      filter: blur(1.8px) brightness(0.94) contrast(1.08) saturate(1.22);
+      transform: scale(1.05);
     }
 
     .template-card::after {
       content: "";
       position: absolute;
       inset: 0;
-      z-index: -1;
-      background: radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.12), transparent 55%);
+      z-index: 2;
       pointer-events: none;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(11, 11, 16, 0.22) 0%,
+          rgba(11, 11, 16, 0.14) 36%,
+          rgba(11, 11, 16, 0.68) 68%,
+          rgba(11, 11, 16, 0.94) 100%
+        );
     }
 
     .template-card--midnight::before {
@@ -509,11 +537,35 @@
         linear-gradient(155deg, #17132B 0%, #0E0E18 100%);
     }
 
+    .template-card--midnight::after {
+      background:
+        radial-gradient(circle at 82% 16%, rgba(225, 29, 72, 0.22), transparent 52%),
+        linear-gradient(
+          to bottom,
+          rgba(11, 11, 16, 0.20) 0%,
+          rgba(11, 11, 16, 0.12) 34%,
+          rgba(15, 11, 24, 0.72) 68%,
+          rgba(11, 11, 16, 0.95) 100%
+        );
+    }
+
     .template-card--boudoir::before {
       background:
         radial-gradient(circle at 82% 20%, rgba(225, 29, 72, 0.42), transparent 60%),
         radial-gradient(circle at 14% 88%, rgba(217, 119, 6, 0.22), transparent 58%),
         linear-gradient(155deg, #21121D 0%, #100E17 100%);
+    }
+
+    .template-card--boudoir::after {
+      background:
+        radial-gradient(circle at 20% 22%, rgba(225, 29, 72, 0.20), transparent 52%),
+        linear-gradient(
+          to bottom,
+          rgba(11, 11, 16, 0.18) 0%,
+          rgba(11, 11, 16, 0.12) 34%,
+          rgba(22, 12, 20, 0.70) 68%,
+          rgba(11, 11, 16, 0.95) 100%
+        );
     }
 
     .template-card--resort::before {
@@ -523,6 +575,17 @@
         linear-gradient(155deg, #101A28 0%, #0E0E17 100%);
     }
 
+    .template-card--resort::after {
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(11, 11, 16, 0.24) 0%,
+          rgba(11, 11, 16, 0.18) 34%,
+          rgba(14, 16, 24, 0.76) 66%,
+          rgba(11, 11, 16, 0.96) 100%
+        );
+    }
+
     .template-card--motion::before {
       background:
         radial-gradient(circle at 78% 18%, rgba(124, 58, 237, 0.48), transparent 58%),
@@ -530,13 +593,27 @@
         linear-gradient(155deg, #1B122B 0%, #0F0D18 100%);
     }
 
+    .template-card--motion::after {
+      background:
+        radial-gradient(circle at 18% 16%, rgba(124, 58, 237, 0.24), transparent 52%),
+        linear-gradient(
+          to bottom,
+          rgba(11, 11, 16, 0.20) 0%,
+          rgba(11, 11, 16, 0.12) 34%,
+          rgba(18, 12, 28, 0.72) 68%,
+          rgba(11, 11, 16, 0.95) 100%
+        );
+    }
+
     .template-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(225, 29, 72, 0.55);
-      box-shadow: 0 14px 30px -14px rgba(225, 29, 72, 0.42);
+      border-color: rgba(225, 29, 72, 0.62);
+      box-shadow: 0 14px 30px -14px rgba(225, 29, 72, 0.46);
     }
 
     .template-top {
+      position: relative;
+      z-index: 3;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -544,14 +621,14 @@
     }
 
     .template-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(11, 11, 16, 0.52);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(11, 11, 16, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: #FFFFFF;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -564,46 +641,56 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.08);
-      color: rgba(255, 255, 255, 0.8);
+      background: rgba(11, 11, 16, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.9);
       font-size: 13px;
-      transition: background 0.2s ease, transform 0.2s ease;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
     }
 
     .template-card:hover .template-arrow {
       background: var(--accent);
+      border-color: rgba(255, 255, 255, 0.28);
       color: #FFFFFF;
       transform: translate(1px, -1px);
     }
 
     .template-body {
-      margin-top: 22px;
+      position: relative;
+      z-index: 3;
+      margin-top: auto;
+      padding-top: 66px;
     }
 
     .template-tag {
       display: inline-block;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.72);
-      letter-spacing: 0.04em;
+      font-size: 10px;
+      font-weight: 700;
+      color: #FBCFE8;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
     }
 
     .template-name {
       font-size: 15px;
-      font-weight: 700;
-      line-height: 1.24;
+      font-weight: 800;
+      line-height: 1.22;
       letter-spacing: -0.015em;
       color: var(--text-primary);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
 
     .template-sub {
       margin-top: 4px;
       font-size: 11.5px;
-      line-height: 1.38;
-      color: #CBD5E1;
-      opacity: 0.82;
+      line-height: 1.36;
+      color: #E5E7EB;
+      opacity: 0.9;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
 
     /* 3-Step Minimal How It Works */
@@ -872,8 +959,8 @@
         max-height: 390px;
       }
       .template-card {
-        min-height: 172px;
-        padding: 18px;
+        min-height: 264px;
+        padding: 16px;
       }
     }
   </style>
@@ -961,6 +1048,13 @@
           href="https://easyoff.ai/?source=GSDTWW03bm&amp;sub=direct"
           rel="noopener noreferrer"
         >
+          <img
+            class="template-bg"
+            src="./preset-midnight.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
           <div class="template-top">
             <span class="template-icon" aria-hidden="true">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -983,6 +1077,13 @@
           href="https://easyoff.ai/?source=GSDTWW03bm&amp;sub=direct"
           rel="noopener noreferrer"
         >
+          <img
+            class="template-bg"
+            src="./preset-boudoir.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
           <div class="template-top">
             <span class="template-icon" aria-hidden="true">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1011,6 +1112,13 @@
           href="https://easyoff.ai/?source=GSDTWW03bm&amp;sub=direct"
           rel="noopener noreferrer"
         >
+          <img
+            class="template-bg"
+            src="./preset-resort.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
           <div class="template-top">
             <span class="template-icon" aria-hidden="true">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1034,6 +1142,13 @@
           href="https://easyoff.ai/?source=GSDTWW03bm&amp;sub=direct"
           rel="noopener noreferrer"
         >
+          <img
+            class="template-bg"
+            src="./preset-motion.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
           <div class="template-top">
             <span class="template-icon" aria-hidden="true">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
